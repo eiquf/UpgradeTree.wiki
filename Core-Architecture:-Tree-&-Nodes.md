@@ -24,69 +24,7 @@ A Node represents a single skill, technology, or upgrade. It contains metadata, 
 
 **Properties:**
 >Graph Connections: Every node knows its Prerequisites (parents) and NextNodes (children).
+
 >Unlock Logic: Uses Cost and a list of UnlockConditionSO to determine availability.
+
 >Custom Stats: The SkillSO slot holds your custom gameplay variables (e.g., Damage, Speed).
-
-***
-<details>
-<summary>📦 View NodeTree.cs Source</summary>
-
-```csharp
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace Eiquif.UpgradeTree.Runtime
-{
-    [CreateAssetMenu(fileName = "NodeTree", menuName = "UpgradeTree/NodeTree")]
-    public class NodeTree : ScriptableObject
-    {
-        public List<Node> Nodes = new();
-        public List<string> IDs = new();
-
-        public ProgressionProviderSO ProgressionProvider;
-        public UnlockConditionSO UnlockCondition;
-    }
-}
-</details>
-
-<details>
-<summary>📄 View Node.cs Source</summary>
-
-```csharp
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace Eiquif.UpgradeTree.Runtime
-{
-    public class Node : ScriptableObject
-    {
-        [Header("Info")]
-        [SerializeField] private NodeID _id;
-        [SerializeField] private string _displayName;
-        [SerializeField, TextArea(3, 6)] private string _description;
-
-        [Header("Graph")]
-        public List<Node> NextNodes = new();
-        public List<Node> PrerequisiteNodes = new();
-
-        [Header("Requirements")]
-        [SerializeField] private int _cost;
-        [SerializeField] private int _parentLevelUnlock;
-        public bool _unlockIfParentMax = true;
-
-        [Header("Other")]
-        [SerializeField] private SkillSO _stats;
-        [SerializeField] private Sprite _icon;
-        [SerializeField] private Sprite _frame;
-        public Vector2 position;
-
-        [SerializeField] private List<UnlockConditionSO> _conditions = new();
-        
-        // Properties
-        public NodeID ID => _id;
-        public string Name => _displayName;
-        public SkillSO Stats => _stats;
-        public bool IsRoot => PrerequisiteNodes == null || PrerequisiteNodes.Count == 0;
-    }
-}
-</details>
