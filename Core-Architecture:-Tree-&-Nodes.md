@@ -30,6 +30,7 @@ A Node represents a single skill, technology, or upgrade. It contains metadata, 
 ***
 <details>
 <summary>📦 View NodeTree.cs Source</summary>
+
 ```csharp
 using System.Collections.Generic;
 using UnityEngine;
@@ -50,6 +51,7 @@ namespace Eiquif.UpgradeTree.Runtime
 
 <details>
 <summary>📄 View Node.cs Source</summary>
+
 ```csharp
 using System.Collections.Generic;
 using UnityEngine;
