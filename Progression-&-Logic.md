@@ -8,3 +8,10 @@ This acts as the bridge to your save system.
 
 2. Unlock Conditions (UnlockConditionSO)
 Inherit from this class to create custom requirements
+
+```csharp
+public class LevelCondition : UnlockConditionSO {
+    public int RequiredLevel;
+    public override bool CanUnlock(IProgressionProvider provider) => 
+        provider.PlayerLevel >= RequiredLevel;
+}
