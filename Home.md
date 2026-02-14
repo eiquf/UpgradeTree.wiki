@@ -7,7 +7,10 @@ The Upgrade Tree System is a professional-grade Unity framework for building ski
 * Smart Serialization: Nodes are stored as sub-assets within the NodeTree to keep your project folder clean.
 * Extensible Logic: Custom "Unlock Conditions" allow for complex requirements (level, achievements, story triggers).
 
-**🚀 Page: Quick Start**
+
+***
+
+**🚀 Quick Start**
 * Create a Tree: Right-click in Project window: Create > Upgrade Tree > Node Tree.
 * Open Editor: Go to Window > Upgrade Tree > Editor.
 * Assign Target: Drag your NodeTree asset into the Target Tree field.
