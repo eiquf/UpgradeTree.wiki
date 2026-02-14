@@ -10,7 +10,7 @@ The Upgrade Tree System is a professional-grade Unity framework for building ski
 
 ***
 
-**🚀 Quick Start**
+### **🚀 Quick Start**
 * Create a Tree: Right-click in Project window: Create > Upgrade Tree > Node Tree.
 * Open Editor: Go to Window > Upgrade Tree > Editor.
 * Assign Target: Drag your NodeTree asset into the Target Tree field.
